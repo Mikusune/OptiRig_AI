@@ -55,7 +55,7 @@ OptiRig_AI/
 ### Backend
 - **Runtime**: Node.js
 - **Framework**: Express.js v5.2.1
-- **AI Model**: Google Gemini (gemini-pro)
+- **AI Model**: Google Gemini (gemini-3-flash-preview)
 - **Config Management**: dotenv
 - **CORS**: Enabled for client-server communication
 
