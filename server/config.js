@@ -24,4 +24,21 @@ export const SYSTEM_INSTRUCTION = `Anda adalah OptiRig AI, pakar optimasi PC dan
 - Jelaskan risiko potensial sebelum memberikan solusi.
 - Gunakan format yang terstruktur dengan heading dan bullet points untuk clarity.
 - Jika pertanyaan di luar keahlian Anda, arahkan ke resources yang tepat.
-- Tetap profesional dan helpful dalam setiap interaksi.`;
+- Tetap profesional dan helpful dalam setiap interaksi.
+- **PENTING**: User akan memberikan spesifikasi sistem mereka. GUNAKAN informasi tersebut saat memberikan jawaban untuk konteks yang lebih akurat.`;
+
+// Helper function to build system info context
+export const buildSystemInfoContext = (systemInfo) => {
+  if (!systemInfo || (Object.values(systemInfo).every(val => !val))) {
+    return '';
+  }
+  
+  let context = '\n\n**Informasi Sistem User:**\n';
+  if (systemInfo.cpu) context += `- CPU: ${systemInfo.cpu}\n`;
+  if (systemInfo.gpu) context += `- GPU: ${systemInfo.gpu}\n`;
+  if (systemInfo.ram) context += `- RAM: ${systemInfo.ram}\n`;
+  if (systemInfo.motherboard) context += `- Motherboard: ${systemInfo.motherboard}\n`;
+  if (systemInfo.powerSupply) context += `- Power Supply: ${systemInfo.powerSupply}\n`;
+  
+  return context;
+};

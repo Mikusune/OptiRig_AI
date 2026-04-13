@@ -1,5 +1,6 @@
 import express from 'express';
 import { initializeGeminiModel, generateResponse, formatMessages } from '../geminiClient.js';
+import { buildSystemInfoContext } from '../config.js';
 
 const router = express.Router();
 
@@ -19,7 +20,22 @@ router.post('/', async (req, res) => {
     const model = initializeGeminiModel();
 
     // Format messages untuk API - ensure assistant responses are labeled as 'model' not 'assistant'
-    const formattedMessages = formatMessages(messages);
+    let formattedMessages = formatMessages(messages);
+
+    // Add system info context to the last user message if available
+    if (systemInfo && Object.values(systemInfo).some(val => val)) {
+      const systemContext = buildSystemInfoContext(systemInfo);
+      if (systemContext) {
+        // Get the last message (should be user message)
+        if (formattedMessages.length > 0) {
+          const lastMessage = formattedMessages[formattedMessages.length - 1];
+          if (lastMessage.role === 'user') {
+            // Append system info to the user's message
+            lastMessage.parts[0].text += systemContext;
+          }
+        }
+      }
+    }
 
     // Generate response
     const aiResponse = await generateResponse(model, formattedMessages);
